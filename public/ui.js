@@ -5,6 +5,7 @@ import { shortDetail, fmtDuration, danger, fmtUsd, shortModel } from './util.js'
 import { coinUrl } from './tokens.js';
 import { soundOn, setSound, sfx, audioPrefs, toggleMute } from './sound.js';
 import { TREAT_PRICE } from './catalog.js';
+import { jimPose } from './office-cast.js';
 import { prefs } from './prefs.js';
 import { boardData, demoBoardData, PAGE_DAYS } from './board.js';
 import { settingsHtml } from './settings.js';
@@ -394,6 +395,20 @@ export class UI {
       }
       const ag = a.agent;
       const st = a.vstate;
+      const pose = office.castOf(a.crewKey)?.id === 'jim' ? jimPose(ag, now) : null;
+      this.set(it, 'jimPose', pose, () => {
+        if (pose) {
+          if (!it.portrait) {
+            it.portrait = el('img', 'jim-portrait', it.label);
+            it.portrait.alt = '';
+          }
+          it.portrait.src = 'assets/office-jim/' + pose + '-64.png';
+        } else {
+          it.portrait?.remove();
+          it.portrait = null;
+        }
+        it.lw = it.lh = it.lhh = 0;
+      });
       const anc = office.anchors(a);
       const hidden = a.alpha < 0.05;
       // етикет

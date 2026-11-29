@@ -57,3 +57,19 @@ export function castFor(key) {
   }
   return castProfile(assignments[key]);
 }
+
+/** The live label uses the same brief outcome window as the office speech bubble. */
+export function jimPose(agent, now) {
+  if (agent.uncertain) return null;
+  if (agent.crashed && !agent.crashSeen) return 'failed';
+  if (agent.ask || agent.state === 'waiting') return 'confirm';
+  if (agent.outcome?.until > now) {
+    if (agent.outcome.kind === 'error') return 'failed';
+    if (agent.outcome.kind === 'success') return 'done';
+  }
+  if (now - agent.lastEvent < 1800) {
+    if (agent.lastType === 'turn_failed') return 'failed';
+    if (agent.lastType === 'turn_complete') return 'done';
+  }
+  return agent.done ? 'done' : agent.state === 'idle' ? 'idle' : 'running';
+}
