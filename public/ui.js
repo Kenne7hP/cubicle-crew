@@ -5,7 +5,7 @@ import { shortDetail, fmtDuration, danger, fmtUsd, shortModel } from './util.js'
 import { coinUrl } from './tokens.js';
 import { soundOn, setSound, sfx, audioPrefs, toggleMute } from './sound.js';
 import { TREAT_PRICE } from './catalog.js';
-import { jimPose } from './office-cast.js';
+import { castPose } from './office-cast.js';
 import { prefs } from './prefs.js';
 import { boardData, demoBoardData, PAGE_DAYS } from './board.js';
 import { settingsHtml } from './settings.js';
@@ -395,14 +395,16 @@ export class UI {
       }
       const ag = a.agent;
       const st = a.vstate;
-      const pose = office.castOf(a.crewKey)?.id === 'jim' ? jimPose(ag, now) : null;
-      this.set(it, 'jimPose', pose, () => {
-        if (pose) {
+      const cast = office.castOf(a.crewKey);
+      const pose = cast && castPose(ag, now);
+      const portraitSrc = pose ? 'assets/office-' + cast.id + '/' + pose + '-64.png' : null;
+      this.set(it, 'portraitSrc', portraitSrc, () => {
+        if (portraitSrc) {
           if (!it.portrait) {
-            it.portrait = el('img', 'jim-portrait', it.label);
+            it.portrait = el('img', 'cast-portrait', it.label);
             it.portrait.alt = '';
           }
-          it.portrait.src = 'assets/office-jim/' + pose + '-64.png';
+          it.portrait.src = portraitSrc;
         } else {
           it.portrait?.remove();
           it.portrait = null;

@@ -59,7 +59,7 @@ export function castFor(key) {
 }
 
 /** The live label uses the same brief outcome window as the office speech bubble. */
-export function jimPose(agent, now) {
+export function castPose(agent, now) {
   if (agent.uncertain) return null;
   if (agent.crashed && !agent.crashSeen) return 'failed';
   if (agent.ask || agent.state === 'waiting') return 'confirm';
